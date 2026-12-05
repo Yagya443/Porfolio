@@ -18,7 +18,13 @@ import Chat from './components/Chat.jsx';
 import Terminal from './components/Terminal.jsx';
 import Shelf from './components/Shelf.jsx';
 
-const load = () => { try { return JSON.parse(localStorage.getItem('yv_badges') || '{}'); } catch { return {}; } };
+const load = () => {
+  try {
+    return JSON.parse(localStorage.getItem('yv_badges') || '{}');
+  } catch {
+    return {};
+  }
+};
 
 export default function App() {
   const [modal, setModal] = useState(null); // 'palette' | 'game' | 'chat' | 'term' | 'shelf' | null
@@ -27,21 +33,32 @@ export default function App() {
   const gotRef = useRef(got);
   const timer = useRef();
 
-  const say = useCallback(m => {
+  const say = useCallback((m) => {
     setToast(m);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setToast(''), 2200);
   }, []);
 
-  const award = useCallback(id => {
-    const b = BADGES.find(x => x[0] === id);
-    if (!b || gotRef.current[id]) return;
-    const next = { ...gotRef.current, [id]: 1 };
-    gotRef.current = next;
-    setGot(next);
-    try { localStorage.setItem('yv_badges', JSON.stringify(next)); } catch { /* storage blocked */ }
-    say('Badge unlocked: ' + b[1] + (Object.keys(next).length === 1 ? '. Tap the ring to see them all' : ''));
-  }, [say]);
+  const award = useCallback(
+    (id) => {
+      const b = BADGES.find((x) => x[0] === id);
+      if (!b || gotRef.current[id]) return;
+      const next = { ...gotRef.current, [id]: 1 };
+      gotRef.current = next;
+      setGot(next);
+      try {
+        localStorage.setItem('yv_badges', JSON.stringify(next));
+      } catch {
+        /* storage blocked */
+      }
+      say(
+        'Badge unlocked: ' +
+          b[1] +
+          (Object.keys(next).length === 1 ? '. Tap the ring to see them all' : '')
+      );
+    },
+    [say]
+  );
 
   const toggleTheme = useCallback(() => {
     const root = document.documentElement;
@@ -51,15 +68,24 @@ export default function App() {
   }, []);
 
   const copyEmail = useCallback(() => {
-    try { navigator.clipboard.writeText(EMAIL); say('Email copied'); } catch { /* clipboard blocked */ }
+    try {
+      navigator.clipboard.writeText(EMAIL);
+      say('Email copied');
+    } catch {
+      /* clipboard blocked */
+    }
   }, [say]);
 
   // Global keys: Ctrl/Cmd+K menu, ` terminal, Esc closes.
   useEffect(() => {
-    const kd = e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setModal('palette'); }
-      else if (e.key === '`' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); setModal('term'); }
-      else if (e.key === 'Escape') setModal(null);
+    const kd = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setModal('palette');
+      } else if (e.key === '`' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        setModal('term');
+      } else if (e.key === 'Escape') setModal(null);
     };
     addEventListener('keydown', kd);
     return () => removeEventListener('keydown', kd);
@@ -67,7 +93,7 @@ export default function App() {
 
   // Cursor spotlight
   useEffect(() => {
-    const mv = e => {
+    const mv = (e) => {
       const s = document.documentElement.style;
       s.setProperty('--mx', e.clientX + 'px');
       s.setProperty('--my', e.clientY + 'px');
@@ -80,7 +106,10 @@ export default function App() {
   useEffect(() => {
     const a = setTimeout(() => award('patient'), 60000);
     const b = setTimeout(() => award('devoted'), 180000);
-    return () => { clearTimeout(a); clearTimeout(b); };
+    return () => {
+      clearTimeout(a);
+      clearTimeout(b);
+    };
   }, [award]);
 
   const value = { modal, setModal, say, award, got, toggleTheme, copyEmail };
@@ -104,7 +133,9 @@ export default function App() {
       <Chat />
       <Terminal />
       <Shelf />
-      <div id="toast" className={toast ? 'on' : ''} role="status">{toast}</div>
+      <div id="toast" className={toast ? 'on' : ''} role="status">
+        {toast}
+      </div>
     </Ctx.Provider>
   );
 }

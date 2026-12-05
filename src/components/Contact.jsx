@@ -7,8 +7,12 @@ export default function Contact() {
   return (
     <section id="contact">
       <Rv as="h2">Let’s build something.</Rv>
-      <Rv as="p" className="sub" style={{ margin: 'auto' }}>Open to internships and projects. I reply fast.</Rv>
-      <a className="mail" href={'mailto:' + EMAIL} onClick={copyEmail}>{EMAIL}</a>
+      <Rv as="p" className="sub" style={{ margin: 'auto' }}>
+        Open to internships and projects. I reply fast.
+      </Rv>
+      <a className="mail" href={'mailto:' + EMAIL} onClick={copyEmail}>
+        {EMAIL}
+      </a>
       <div className="soc">
         <Ext href={LINKS.linkedin}>LinkedIn</Ext>
         <Ext href={LINKS.github}>GitHub</Ext>
