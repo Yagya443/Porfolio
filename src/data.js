@@ -1,6 +1,6 @@
 // ---- Edit your links here. Leave '' to show "Link coming soon". ----
 export const EMAIL = 'yagnaakv99@gmail.com';
-export const LINKS = { linkedin: '', github: '', leetcode: '', certs: '', moreProjects: '' };
+export const LINKS = { linkedin: 'https://www.linkedin.com/in/yagna-vyas-a3a594331/', github: 'https://github.com/Yagya443', leetcode: 'https://leetcode.com/u/yagya_/', certs: 'https://drive.google.com/drive/u/0/folders/1iW-8VGQ6bdh2XO99xBngP81qdL4aaDUh', moreProjects: '' };
 
 export const ROLES = ['full-stack MERN apps', 'AI-powered products', 'clean REST APIs', 'habits that stick'];
 export const SECTIONS = ['about', 'skills', 'projects', 'design', 'journey', 'contact'];
